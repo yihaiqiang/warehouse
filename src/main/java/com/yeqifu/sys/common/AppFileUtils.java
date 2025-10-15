@@ -61,12 +61,21 @@ public class AppFileUtils {
         System.out.println("path:" + path);
         //1,构造文件对象
         File file = new File(UPLOAD_PATH, path);
+        
+        // 检查文件是否存在，如果不存在且是默认图片路径，尝试从静态资源目录读取
+        if (!file.exists() && path.startsWith("images/")) {
+            // 从classpath的static目录下查找默认图片
+            String staticPath = System.getProperty("user.dir") + "/src/main/resources/static/" + path;
+            file = new File(staticPath);
+        }
+        
         if (file.exists()) {
             //将下载的文件，封装byte[]
             byte[] bytes = null;
             try {
                 bytes = FileUtil.readBytes(file);
-            } catch (Exception e) {
+            }
+            catch (Exception e) {
                 e.printStackTrace();
             }
             //创建封装响应头信息的对象
@@ -77,7 +86,7 @@ public class AppFileUtils {
             ResponseEntity<Object> entity = new ResponseEntity<Object>(bytes, header, HttpStatus.CREATED);
             return entity;
         } else {
-            System.out.println("文件不存在");
+            System.out.println("文件不存在: " + file.getAbsolutePath());
         }
         return null;
     }

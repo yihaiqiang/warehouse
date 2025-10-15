@@ -61,7 +61,8 @@ public class ShiroAutoConfiguration {
     public HashedCredentialsMatcher hashedCredentialsMatcher() {
         HashedCredentialsMatcher credentialsMatcher = new HashedCredentialsMatcher();
         credentialsMatcher.setHashAlgorithmName(hashAlgorithmName);
-        credentialsMatcher.setHashIterations(hashIterations);
+        // 直接使用常量类中的哈希迭代次数，确保与密码加密时一致
+        credentialsMatcher.setHashIterations(Constast.HASHITERATIONS);
         return credentialsMatcher;
     }
 
