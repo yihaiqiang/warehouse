@@ -32,7 +32,7 @@ public class Swagger2AutoConfiguration {
     private ApiInfo apiInfo(){
         return new ApiInfoBuilder().description("仓库后台管理系统SwaggerUI接口工具")
                 //名片
-                .contact(new Contact("luoyi-","http://39.97.277.129","1784525940@qq.com"))
+                .contact(new Contact("luoyi-","http://192.168.12.16","1005140829@qq.com"))
                 //版本
                 .version("1.0")
                 //所有者
